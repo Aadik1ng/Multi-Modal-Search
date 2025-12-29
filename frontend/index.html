@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search for Fashion | Agentic Search</title>
+    <meta
+      name="description"
+      content="AI-powered fashion search with text and image queries"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">✨</span>
+          <h1>Search for Fashion</h1>
+        </div>
+        <p class="tagline">
+          Search our fashion catalog with text, images, or both
+        </p>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Chat Messages -->
+        <div class="chat-container" id="chatContainer">
+          <div class="welcome-message">
+            <div class="welcome-icon">👗</div>
+            <h2>How can I help you find fashion today?</h2>
+            <p>
+              Try searching with text like "black midi dress for summer" or
+              upload an image to find similar items.
+            </p>
+            <div class="example-queries">
+              <button
+                class="example-btn"
+                onclick="setQuery('red casual dress')"
+              >
+                red casual dress
+              </button>
+              <button
+                class="example-btn"
+                onclick="setQuery('summer wedding outfit')"
+              >
+                summer wedding outfit
+              </button>
+              <button
+                class="example-btn"
+                onclick="setQuery('comfortable casual wear')"
+              >
+                comfortable casual wear
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+          <form id="chatForm" class="chat-form">
+            <!-- Image Preview -->
+            <div
+              class="image-preview-container"
+              id="imagePreviewContainer"
+              style="display: none"
+            >
+              <img id="imagePreview" src="" alt="Preview" />
+              <button
+                type="button"
+                class="remove-image"
+                onclick="removeImage()"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="input-row">
+              <!-- Image Upload -->
+              <label
+                class="upload-btn"
+                for="imageInput"
+                title="Upload an image"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <input
+                  type="file"
+                  id="imageInput"
+                  accept="image/*"
+                  hidden
+                  onchange="handleImageSelect(event)"
+                />
+              </label>
+
+              <!-- Text Input -->
+              <input
+                type="text"
+                id="messageInput"
+                placeholder="Search for fashion items..."
+                autocomplete="off"
+              />
+
+              <!-- Submit Button -->
+              <button type="submit" class="send-btn" id="sendBtn">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <!-- Debug Panel (collapsible) -->
+      <aside class="debug-panel" id="debugPanel">
+        <button class="debug-toggle" onclick="toggleDebug()">
+          <span>Debug Info</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="debug-content" id="debugContent">
+          <div class="debug-section">
+            <h4>Intermediate Queries</h4>
+            <ul id="debugQueries"></ul>
+          </div>
+          <div class="debug-section">
+            <h4>Modality Weights</h4>
+            <div id="debugWeights"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-spinner"></div>
+      <p>Searching fashion catalog...</p>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
